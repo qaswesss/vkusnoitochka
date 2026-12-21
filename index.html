@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top">
+    <div class="logo">
+        <span class="brand">ВКУСНО — И ТОЧКА</span>
+    </div>
+    <div class="stat">
+        <span id="progtext">0 из 0 сделано</span>
+        <div class="prog">
+            <div id="progbar"></div>
+        </div>
+    </div>
+    <button id="add" class="add">+ Добавить задачу</button>
+</div>
+
+<div class="board">
+    <div class="col">
+        <div class="colhead">Открытие <span id="c1">0</span></div>
+        <div class="cards" id="l1"></div>
+    </div>
+    <div class="col">
+        <div class="colhead">Утренняя <span id="c2">0</span></div>
+        <div class="cards" id="l2"></div>
+    </div>
+    <div class="col">
+        <div class="colhead">Закрытие <span id="c3">0</span></div>
+        <div class="cards" id="l3"></div>
+    </div>
+</div>
+
+<div id="modal" class="modal none">
+    <div class="box">
+        <h2 id="mtitle">Новая задача</h2>
+        <form id="form">
+            <input type="hidden" id="tid">
+            <label>Что сделать</label>
+            <input type="text" id="tname" required maxlength="60">
+            <label>Смена</label>
+            <select id="tshift">
+                <option>Открытие</option>
+                <option>Утренняя</option>
+                <option>Закрытие</option>
+            </select>
+            <label>Важность</label>
+            <select id="impor">
+                <option>Обычная</option>
+                <option>Важная</option>
+                <option>Критичная</option>
+            </select>
+            <div class="btns">
+                <button type="button" id="cancel">Отмена</button>
+                <button type="submit">Сохранить</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
