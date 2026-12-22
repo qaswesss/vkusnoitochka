@@ -4,32 +4,25 @@
     box-sizing: border-box;
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
-    body {
+body {
     background: #ffffff;
     color: #153610;
 }
 .top {
     display: flex;
+    background-color: #0c6a27;
     align-items: center;
     gap: 15px;
     padding: 10px;
-    border-bottom: 5px solid #0c6a27;
-}
-.bar {
-    width: 6px;
-    height: 22px;
-    background: #F37021;
-    border-radius: 3px;
-    transform: rotate(25deg);
 }
 .brand {
-    color: #184C3A;
+    color: #ee6b00;
     font-weight: bold;
     font-size: 25px;
 }
 .stat {
     font-size: 12px;
-    color: #d1c7ae;
+    color: #d09d60;
 }
 .prog {
     width: 120px;
@@ -57,6 +50,7 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
     padding: 10px;
+    align-items: start;
 }
 .col {
     background: #19540748;
@@ -70,19 +64,9 @@
     font-weight: bold;
     margin-bottom: 8px;
     padding-bottom: 4px;
-    border-bottom: 2px solid #a75f38;
+    border-bottom: 2px solid #38a745;
 }
-.cards {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-.card {
-    background: #fff;
-    border-radius: 20px;
-    padding: 10px;
-    border: 2px solid #1a440e;
-}
+
 .title {
     font-weight: bold;
     font-size: 14px;
@@ -173,4 +157,28 @@
 .btns button[type="submit"] {
     background: #2c6a2c;
     color: #fff;
+}
+.cards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 10px;
+    border: 2px solid #2c8d11;
+}
+.card.obichnaya {
+    background: #e6f4ef;
+    border-color: #ff9900;
+    
+}
+.card.vazhnaya {
+    background: #fff6d1;
+    border-color: #e4a075;
+}
+.card.kritichnaya {
+    background: #ffe5e5;
+    border-color: #a23c25;
 }
