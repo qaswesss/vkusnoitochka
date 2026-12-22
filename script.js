@@ -1,7 +1,11 @@
 let data = [];
 const listIds = ["l1", "l2", "l3"];
 const shifts = ["Открытие", "Утренняя", "Закрытие"];
-const colors = ["ros", "mint", "blue", "yel", "violet"];
+const impMap = {
+    "Обычная": "obichnaya",
+    "Важная": "vazhnaya",
+    "Критичная": "kritichnaya"
+};
 
 const modal = document.getElementById("modal");
 const form = document.getElementById("form");
@@ -34,14 +38,6 @@ function save() {
     localStorage.setItem("vt_check2", JSON.stringify(data));
 }
 
-function openModal() {
-    modal.classList.remove("none");
-}
-
-function closeModal() {
-    modal.classList.add("none");
-}
-
 function show() {
     const d = today();
 
@@ -52,9 +48,10 @@ function show() {
         const arr = data.filter(x => x.shift === sh);
         document.getElementById("c" + (i + 1)).textContent = arr.length;
 
-        arr.forEach((item, idx) => {
+        arr.forEach(item => {
             const el = document.createElement("div");
-            el.className = "card " + colors[idx % colors.length];
+            const cls = impMap[item.impor] || "obichnaya";
+            el.className = "card " + cls;
 
             const isDone = item.done === d;
 
@@ -65,12 +62,12 @@ function show() {
                         <input type="checkbox" class="done" ${isDone ? "checked" : ""}>
                         сделано
                     </label>
-                    <button type="button" class="reset">сброс</button>
+                    <button class="reset">сброс</button>
                 </div>
-                <p class="status">${isDone ? "Готово сегодня" : "Ждёт выполнения"} ${item.impor !== "Обычная" ? "• " + item.impor : ""}</p>
+                <p class="status">${isDone ? "Готово сегодня" : "Ждёт выполнения"} ${item.impor && item.impor !== "Обычная" ? "• " + item.impor : ""}</p>
                 <div class="right">
-                    <button type="button" class="edit">ред.</button>
-                    <button type="button" class="del">удалить</button>
+                    <button class="edit">ред.</button>
+                    <button class="del">удалить</button>
                 </div>
             `;
 
@@ -96,7 +93,7 @@ function show() {
                 tshift.value = item.shift;
                 impor.value = item.impor || "Обычная";
                 mtitle.textContent = "Редактировать";
-                openModal();
+                modal.classList.remove("none");
             });
 
             el.querySelector(".del").addEventListener("click", () => {
@@ -123,16 +120,16 @@ addBtn.addEventListener("click", () => {
     tshift.value = "Открытие";
     impor.value = "Обычная";
     mtitle.textContent = "Новая задача";
-    openModal();
+    modal.classList.remove("none");
 });
 
 cancelBtn.addEventListener("click", () => {
-    closeModal();
+    modal.classList.add("none");
 });
 
 modal.addEventListener("click", (e) => {
     if (e.target === modal) {
-        closeModal();
+        modal.classList.add("none");
     }
 });
 
@@ -164,10 +161,9 @@ form.addEventListener("submit", (e) => {
     }
 
     save();
-    closeModal();
+    modal.classList.add("none");
     show();
 });
 
 load();
 show();
-closeModal();
